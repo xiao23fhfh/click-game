@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Click Game</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+    }
+    #box {
+      width: 120px;
+      height: 120px;
+      background: red;
+      margin: 40px auto;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: transform 0.1s;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Click the Box</h1>
+<p>Score: <span id="score">0</span></p>
+<div id="box"></div>
+
+<script>
+  let score = 0;
+  const box = document.getElementById("box");
+
+  box.onclick = () => {
+    score++;
+    document.getElementById("score").innerText = score;
+    box.style.transform = "scale(0.9)";
+    setTimeout(() => box.style.transform = "scale(1)", 100);
+  };
+</script>
+
+</body>
+</html>
